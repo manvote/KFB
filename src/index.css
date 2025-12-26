@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* =============================
+   THEME VARIABLES
+============================= */
+:root {
+  --dark: #0b0b0b;
+  --card: #151515;
+  --gold: #d4af37;
+  --muted: #9ca3af;
+}
+
+/* =============================
+   BASE RESET (VERY IMPORTANT)
+============================= */
+html,
+body {
+  background-color: var(--dark);
+  color: white;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* Headings spacing FIX */
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 0.75rem;
+}
+
+/* Paragraph spacing FIX */
+p {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+/* =============================
+   LAYOUT HELPERS
+============================= */
+.section {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* =============================
+   COLORS
+============================= */
+.bg-dark {
+  background-color: var(--dark);
+}
+
+.bg-card {
+  background-color: var(--card);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+/* =============================
+   BUTTONS
+============================= */
+.btn-gold {
+  background-color: var(--gold);
+  color: black;
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.btn-outline {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+}
+
+/* =============================
+   CARD
+============================= */
+.card {
+  background-color: var(--card);
+  border-radius: 1.25rem;
+  padding: 2rem;
+}
+
+/* =============================
+   CAR
+============================= */
+
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-6;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .btn-gold {
+    @apply bg-yellow-500 text-black px-6 py-3 rounded-full font-semibold 
+           hover:bg-yellow-400 transition;
+  }
+
+  .btn-outline {
+    @apply border border-yellow-500 text-yellow-500 px-6 py-3 rounded-full
+           hover:bg-yellow-500 hover:text-black transition;
+  }
+
+  .about-card {
+    @apply bg-neutral-900/80 p-8 rounded-2xl border border-neutral-800
+           transition-all duration-300;
+  }
+}
+
+/* =========================
+   UTILITIES
+========================= */
+@layer utilities {
+  .hover-glow:hover {
+    box-shadow: 0 0 40px rgba(234, 179, 8, 0.35);
+    border-color: rgb(234 179 8);
+  }
+}
+
+/* =========================
+   button glow for hero section
+========================= */
+
+
+/* GOLD SHINING TEXT (NO BACKGROUND, NO BOX) */
+.gold-shine-text {
+  display: inline-block;
+  background: linear-gradient(
+    120deg,
+    #b8891a,
+    #f5d77a,
+    #d4af37,
+    #f5d77a,
+    #b8891a
+  );
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shineText 3.5s linear infinite;
+}
+
+@keyframes shineText {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* FORCE BUTTON TO CONTENT WIDTH (FIX MOBILE STRETCH) */
+.btn-fix {
+  width: auto !important;
+  min-width: unset !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* GOLD BUTTON */
+.btn-gold {
+  background: #d4af37;
+  color: #1a1a1a;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+  transform: translateY(-2px);
+}
+
+/* OUTLINE BUTTON */
+.btn-outline {
+  border: 2px solid #d4af37;
+  color: #d4af37;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: #d4af37;
+  color: #1a1a1a;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+}
+
+/* SHINING TEXT (TEXT ONLY) */
+.gold-shine-text {
+  display: inline-block;
+  background: linear-gradient(
+    120deg,
+    #b8891a,
+    #f5d77a,
+    #d4af37,
+    #f5d77a,
+    #b8891a
+  );
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shineText 3.5s linear infinite;
+}
+
+@keyframes shineText {
+  to {
+    background-position: 200% center;
+  }
+}
+
+
+
+/* ===== contact ===== */
+@theme {
+  --color-gold: #d4af37;
+  --shadow-gold: 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== UTILITY ===== */
+.fade-up {
+  animation: fadeUp 0.8s ease-out forwards;
+}
